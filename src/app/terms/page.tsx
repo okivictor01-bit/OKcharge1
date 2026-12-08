@@ -1,3 +1,5 @@
+import { RENTAL_PRICE_NAIRA } from '../../lib/pricing';
+
 type Block =
   | { type: 'p'; text: string }
   | { type: 'strong'; text: string }
@@ -45,7 +47,7 @@ const SECTIONS: Section[] = [
     title: `3. Rental Fee and Rental Period`,
     blocks: [
       { type: 'p', text: `Each rental is charged at a flat fee of:` },
-      { type: 'strong', text: `₦700 per rental` },
+      { type: 'strong', text: `₦${RENTAL_PRICE_NAIRA} per rental` },
       { type: 'p', text: `This fee allows you to keep the power bank for up to 24 hours.` },
       { type: 'p', text: `The rental period begins when the power bank is handed over to the customer or otherwise marked as rented in the OKcharge system, and ends 24 hours later.` },
       { type: 'p', text: `The customer is responsible for the power bank from the time of handover until the power bank is successfully returned and the return has been recorded by OKcharge or an authorized OKcharge location.` },
@@ -324,7 +326,7 @@ export default function TermsPage() {
 
       <div className="text-center">
         <h1 className="text-3xl font-extrabold text-gray-800">OKcharge Terms &amp; Conditions</h1>
-        <p className="text-xs text-gray-400 mt-1">Last Updated: November 2026</p>
+        <p className="text-xs text-gray-400 mt-1">Last Updated: December 2026</p>
       </div>
 
       <div className="bg-white rounded-2xl shadow-xl p-6 space-y-6 text-gray-600 leading-relaxed text-sm">
