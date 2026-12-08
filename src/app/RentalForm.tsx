@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '../lib/supabaseClient';
 import { parseFunctionError } from '../lib/parseFunctionError';
+import { RENTAL_PRICE_NAIRA } from '../lib/pricing';
 import LandingPage from './LandingPage';
 import type { User } from '@supabase/supabase-js';
 
@@ -12,9 +13,6 @@ interface Location {
   address: string | null;
   is_active: boolean;
 }
-
-// Display only. The real price is set on the server in initialize-payment.
-const RENTAL_PRICE = 700;
 
 export default function RentalForm() {
   const router = useRouter();
@@ -174,7 +172,7 @@ export default function RentalForm() {
 
         <div className="border-2 border-blue-600 bg-blue-50 rounded-xl p-5 text-center space-y-1">
           <p className="text-xs font-bold text-blue-700 uppercase">One simple rate</p>
-          <p className="text-4xl font-extrabold text-blue-600">₦{RENTAL_PRICE}</p>
+          <p className="text-4xl font-extrabold text-blue-600">₦{RENTAL_PRICE_NAIRA}</p>
           <p className="text-sm text-gray-600">
             A fully charged powerbank. Keep it for up to 24 hours.
           </p>
@@ -228,7 +226,7 @@ export default function RentalForm() {
           disabled={submitting || (!!user && !agreed)}
           className="w-full bg-blue-600 text-white font-bold text-lg py-4 rounded-xl mt-4 hover:bg-blue-700 active:scale-95 transition-all shadow-lg shadow-blue-500/30 disabled:opacity-50"
         >
-          {submitting ? 'Please wait…' : user ? `Pay ₦${RENTAL_PRICE} & Rent Now` : 'Continue to Login'}
+          {submitting ? 'Please wait…' : user ? `Pay ₦${RENTAL_PRICE_NAIRA} & Rent Now` : 'Continue to Login'}
         </button>
 
         {payError && (
