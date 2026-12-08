@@ -1,12 +1,14 @@
+import { RENTAL_PRICE_NAIRA } from '../../lib/pricing';
+
 export default function FaqPage() {
   const faqs = [
     {
       q: 'How do I rent a powerbank?',
-      a: 'Scan the OKcharge QR code at any partner location, pay ₦700, and show your ticket code to the location owner to collect a fully charged powerbank.',
+      a: `Scan the OKcharge QR code at any partner location, pay ₦${RENTAL_PRICE_NAIRA}, and show your ticket code to the location owner to collect a fully charged powerbank.`,
     },
     {
       q: 'How much does it cost, and how long can I keep it?',
-      a: 'A rental costs a flat ₦700 and lets you keep the powerbank for up to 24 hours from the moment the location owner hands it to you.',
+      a: `A rental costs a flat ₦${RENTAL_PRICE_NAIRA} and lets you keep the powerbank for up to 24 hours from the moment the location owner hands it to you.`,
     },
     {
       q: 'What if I return it late?',
